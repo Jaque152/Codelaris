@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Codelaris — Solar Terminal palette */
+    --bone: #f2ede3;
+    --bone-2: #e8e1d3;
+    --paper: #f8f5ef;
+    --ink: #14130f;
+    --ink-2: #2a2822;
+    --forest: #0f2b22;
+    --forest-2: #173c30;
+    --solar: #ff5a1f;
+    --solar-deep: #e04410;
+    --phosphor: #c8f169;
+    --sand: #e3c9a6;
+    --stone: #6b675c;
+
+    /* rgb channels for tailwind opacity modifiers */
+    --bone-rgb: 242 237 227;
+    --bone-2-rgb: 232 225 211;
+    --paper-rgb: 248 245 239;
+    --ink-rgb: 20 19 15;
+    --ink-2-rgb: 42 40 34;
+    --forest-rgb: 15 43 34;
+    --forest-2-rgb: 23 60 48;
+    --solar-rgb: 255 90 31;
+    --solar-deep-rgb: 224 68 16;
+    --phosphor-rgb: 200 241 105;
+    --sand-rgb: 227 201 166;
+    --stone-rgb: 107 103 92;
+
+    --background: 40 37% 92%;
+    --foreground: 48 14% 7%;
+    --card: 40 40% 96%;
+    --card-foreground: 48 14% 7%;
+    --popover: 40 40% 96%;
+    --popover-foreground: 48 14% 7%;
+    --primary: 16 100% 56%;
+    --primary-foreground: 48 14% 7%;
+    --secondary: 161 48% 11%;
+    --secondary-foreground: 40 37% 92%;
+    --muted: 40 25% 86%;
+    --muted-foreground: 45 8% 36%;
+    --accent: 40 30% 86%;
+    --accent-foreground: 48 14% 7%;
+    --destructive: 4 78% 46%;
+    --destructive-foreground: 40 37% 92%;
+    --border: 40 18% 79%;
+    --input: 40 14% 70%;
+    --ring: 16 100% 56%;
+    --radius: 0.125rem;
+    --chart-1: 16 100% 56%;
+    --chart-2: 161 48% 11%;
+    --chart-3: 78 83% 68%;
+    --chart-4: 34 55% 77%;
+    --chart-5: 45 8% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--solar);
+    color: var(--ink);
+  }
+  /* subtle paper grain */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .display {
+    font-family: var(--font-display), ui-sans-serif, system-ui;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+  .display-narrow {
+    font-family: var(--font-display), ui-sans-serif, system-ui;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 100;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    @apply font-mono text-[10.5px] uppercase leading-none tracking-[0.16em];
+  }
+  .hairline {
+    border-color: color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .outline-num {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+
+  /* Duotone image treatment */
+  .duo {
+    --duo-dark: var(--forest);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--sand);
+    transition: background-color 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .duo img {
+    filter: grayscale(1) contrast(1.12) brightness(1.04);
+    mix-blend-mode: multiply;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .duo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--duo-dark);
+    mix-blend-mode: lighten;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .duo-solar {
+    background-color: var(--solar);
+  }
+  .duo-ink {
+    --duo-dark: var(--ink);
+  }
+  .group:hover .duo-hover,
+  .duo-hover:hover {
+    background-color: var(--solar);
+  }
+  .group:hover .duo-hover img,
+  .duo-hover:hover img {
+    transform: scale(1.04);
+  }
+
+  /* striped sun */
+  .sun {
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 50% 60%,
+      #ff7a3d 0%,
+      var(--solar) 45%,
+      var(--solar-deep) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 52%,
+      transparent 52%,
+      transparent 55%,
+      #000 55%,
+      #000 63%,
+      transparent 63%,
+      transparent 67%,
+      #000 67%,
+      #000 74%,
+      transparent 74%,
+      transparent 79%,
+      #000 79%,
+      #000 85%,
+      transparent 85%,
+      transparent 91%,
+      #000 91%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 52%,
+      transparent 52%,
+      transparent 55%,
+      #000 55%,
+      #000 63%,
+      transparent 63%,
+      transparent 67%,
+      #000 67%,
+      #000 74%,
+      transparent 74%,
+      transparent 79%,
+      #000 79%,
+      #000 85%,
+      transparent 85%,
+      transparent 91%,
+      #000 91%
+    );
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in srgb, currentColor 9%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, currentColor 9%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+  }
+
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s ease;
+  }
+  .link-u:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
