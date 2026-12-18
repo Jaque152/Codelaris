@@ -16,7 +16,7 @@ import { site } from "@/lib/site";
 
 export const CUSTOM_AGENT_SLUG = "agente-personalizado";
 const CUSTOM_AGENT_IMAGE = "/images/media/ai-brain.webp";
-export const MIN_CUSTOM_AMOUNT = 100;
+export const MIN_CUSTOM_AMOUNT = 0;
 
 export interface CartLine {
   slug: string;
