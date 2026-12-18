@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
-import { useCart } from "@/components/cart/cart-provider";
+import { CUSTOM_AGENT_SLUG, useCart } from "@/components/cart/cart-provider";
 import { DuoImage, QtyStepper } from "@/components/shop/bits";
 import {
   MastercardBadge,
@@ -73,7 +73,7 @@ export default function CartPage() {
                     >
                       <div className="contents md:flex md:items-center md:gap-5">
                         <Link
-                          href={`/producto/${l.slug}`}
+                          href={l.slug === CUSTOM_AGENT_SLUG ? "/catalogo" : `/producto/${l.slug}`}
                           className="group row-span-2 md:row-span-1"
                         >
                           <DuoImage
@@ -88,7 +88,7 @@ export default function CartPage() {
                             {formatMXN(l.product.price)} {c.eachSuffix}
                           </p>
                           <Link
-                            href={`/producto/${l.slug}`}
+                            href={l.slug === CUSTOM_AGENT_SLUG ? "/catalogo" : `/producto/${l.slug}`}
                             className="mt-2 block text-[16px] font-medium leading-snug hover:text-solar-deep"
                           >
                             {l.product.name}
