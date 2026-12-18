@@ -10,9 +10,9 @@ export const site = {
   tagline:
     "Agentes inteligentes y sistemas conversacionales con IA. De la respuesta inmediata al agente autónomo de venta y soporte multicanal.",
   ivaRate: 0.16,
-  // FormSubmit forwards submissions to the inbox below (no backend required).
+  // FormSubmit forwards submissions to the inbox below .
   formEndpoint: "https://formsubmit.co/ajax/atencion@codelaris.com.mx",
-  // Set to false once a real payment gateway (Stripe, Mercado Pago, Openpay…) is connected.
+  // Set to false once a real payment gateway  is connected.
   paymentsDemo: true,
 };
 

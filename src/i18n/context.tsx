@@ -35,7 +35,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         setLocaleState(saved);
       }
     } catch {
-      // Ignorar si localStorage no está disponible
     }
   }, []);
 
@@ -48,7 +47,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignorar errores de almacenamiento
     }
   }, []);
 

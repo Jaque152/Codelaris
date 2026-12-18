@@ -38,8 +38,6 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // close on navigation
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname triggers close
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);

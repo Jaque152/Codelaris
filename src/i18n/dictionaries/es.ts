@@ -80,148 +80,138 @@ export const es: Dictionary = {
   },
   products: {
     "punto-de-respuesta-rapida-automatizada": {
-      name: "Módulo de Respuesta Inmediata Automatizada",
+      name: "Punto de Respuesta Rápida Automatizada",
       short:
-        "Componente ligero que dispara contestaciones automáticas ante consultas frecuentes en un canal digital.",
+        "Un módulo mínimo que activa respuestas inmediatas para preguntas simples dentro de un canal digital.",
       features: [
-        "5 respuestas automáticas preconfiguradas",
-        "Detección por palabras clave",
-        "Flujo conversacional base",
-        "Guía rápida de implementación",
+        "5 respuestas automáticas configuradas",
+        "Activador por palabras clave",
+        "Flujo básico de conversación",
+        "Documento de implementación",
       ],
       purpose:
-        "Impide que los primeros mensajes de tus clientes queden sin atender.",
+        "Evita que los primeros mensajes de clientes queden sin contestación.",
     },
     "microasistente-de-informacion-comercial": {
-      name: "MicroAsistente de Orientación Comercial",
+      name: "MicroAsistente de Información Comercial",
       short:
-        "Sistema conversacional compacto creado para guiar a los usuarios sobre tu catálogo de productos o servicios de manera ordenada.",
+        "Pequeño sistema conversacional enfocado en orientar a usuarios sobre productos o servicios de forma estructurada.",
       features: [
-        "Secuencia guiada de preguntas y respuestas",
-        "Menú conversacional de bienvenida",
-        "Contenidos informativos clasificados por categoría",
-        "Despliegue listo para sitio web o WhatsApp",
+        "Flujo de preguntas y respuestas guiadas",
+        "Menú conversacional inicial",
+        "Textos informativos organizados por categorías",
+        "Configuración lista para web o WhatsApp",
       ],
       purpose:
-        "Facilita que los visitantes comprendan al instante la oferta de tu negocio.",
+        "Ayuda a los clientes a entender rápidamente lo que ofrece el negocio.",
     },
     "capturador-conversacional-de-datos": {
-      name: "Capturador Conversacional de Prospectos",
+      name: "Capturador Conversacional de Datos",
       short:
-        "Agente enfocado en convertir diálogos abiertos en fichas ordenadas de clientes potenciales.",
+        "Un agente diseñado para transformar conversaciones en registros estructurados de clientes potenciales.",
       features: [
-        "Flujo conversacional para recolección de datos",
-        "Campos adaptables (nombre, interés, medio de contacto)",
-        "Exportación directa de base de datos",
-        "Validación automática de respuestas",
+        "Chat estructurado de captura de información",
+        "Campos personalizados (nombre, interés, contacto)",
+        "Base de datos exportable",
+        "Lógica de validación de respuestas",
       ],
       purpose:
-        "Transforma conversaciones cotidianas en oportunidades comerciales listas para seguimiento.",
+       "Convierte chats en oportunidades comerciales organizadas.",
     },
     "evaluador-automatico-de-prospectos": {
-      name: "Calificador Automático de Prospectos",
+      name: "Evaluador Automático de Prospectos",
       short:
-        "Sistema conversacional que mide el grado de intención del usuario mediante una serie de preguntas clave.",
+        "Sistema conversacional que analiza el nivel de interés del usuario mediante preguntas estratégicas.",
       features: [
-        "Cuestionario dinámico de calificación",
-        "Modelo de puntuación para leads",
-        "Clasificación automática (interés alto, medio o bajo)",
-        "Resumen estructurado de evaluación",
+        "Flujo de preguntas de calificación",
+        "Sistema de puntuación de leads",
+        "Segmentación automática (alto / medio / bajo interés)",
+        "Reporte de evaluación",
       ],
-      purpose:
-        "Depura y prioriza prospectos antes de turnarlos al equipo comercial.",
+      purpose: "Filtra clientes antes de llegar al área de ventas.",
+
     },
     "asistente-conversacional-de-ventas-basico": {
-      name: "Asistente Conversacional de Ventas Esencial",
-      short:
-        "Agente que acompaña al usuario paso a paso en un recorrido de compra simplificado dentro del chat.",
+      name: "Asistente Conversacional de Ventas Básico",
+      short: "Agente que guía al usuario en un proceso de compra simplificado dentro de una conversación.",
       features: [
-        "Recorrido comercial estructurado",
-        "Mensajes persuasivos predefinidos",
-        "Resolución de dudas habituales",
-        "Secuencia guiada hacia el cierre",
+        "Flujo de venta estructurado",
+        "Respuestas persuasivas básicas",
+        "Manejo de preguntas frecuentes",
+        "Secuencia de cierre",
       ],
-      purpose:
-        "Impulsa cierres de venta sin requerir supervisión humana constante.",
+      purpose: "Apoya ventas sin intervención constante de un asesor humano.",
     },
     "motor-de-atencion-automatizada-24-7": {
-      name: "Motor de Atención Continua 24/7",
-      short:
-        "Plataforma conversacional sólida que ofrece servicio ininterrumpido al cliente mediante respuestas entrenadas.",
+      name: "Motor de Atención Automatizada 24/7",
+      short:"Sistema conversacional más robusto que simula atención constante al cliente con respuestas entrenadas.",      
       features: [
-        "Base de conocimiento propia del negocio",
-        "Arquitectura conversacional completa",
-        "Respuestas organizadas por tema",
-        "Conexión multicanal inicial",
+        "Base de conocimiento del negocio",
+        "Flujo conversacional completo",
+        "Respuestas por categorías",
+        "Configuración multicanal básica",
       ],
-      purpose:
-        "Asegura atención permanente al cliente incluso fuera del horario de oficina.",
+      purpose: "Mantiene atención continua incluso fuera de horario laboral.",
     },
     "agente-inteligente-de-soporte-operativo": {
-      name: "Agente Inteligente de Soporte Técnico y Operativo",
+      name: "Agente Inteligente de Soporte Operativo",
       short:
-        "Solución orientada a resolver incidencias técnicas o dudas de servicio sin escalamiento humano directo.",
+        "Sistema diseñado para resolver dudas técnicas o de servicio sin necesidad de intervención humana directa.",
       features: [
-        "Repositorio de soluciones técnicas",
-        "Ruta interactiva de diagnóstico",
-        "Respuestas clasificadas por tipo de incidencia",
-        "Manual para actualización de contenidos del agente",
+        "Base de soluciones técnicas",
+        "Flujo de diagnóstico interactivo",
+        "Respuestas estructuradas por problema",
+        "Manual de actualización del agente",
       ],
-      purpose:
-        "Disminuye significativamente la carga operativa del equipo de soporte.",
+      purpose:"Reduce la carga del área de soporte.",    
     },
     "red-conversacional-multicanal-unificada": {
-      name: "Red Conversacional Multicanal Integrada",
-      short:
-        "Sistema que enlaza un mismo agente en múltiples canales manteniendo un tono y criterio uniformes.",
+      name: "Red Conversacional Multicanal Unificada",
+      short: "Sistema que conecta un mismo agente a distintos canales de comunicación manteniendo coherencia en las respuestas.",
       features: [
-        "Conexión en 2 a 4 canales (web, WhatsApp y redes)",
+        "Integración con 2 a 4 canales (web, WhatsApp, redes)",
         "Base de conocimiento centralizada",
-        "Flujo conversacional homologado",
-        "Tablero básico de monitoreo",
-      ],
-      purpose:
-        "Garantiza que tu empresa responda con la misma precisión en cada punto de contacto.",
+        "Flujo unificado de conversación",
+        "Panel básico de control",
+        ],
+      purpose: "La empresa responde igual en todos los puntos de contacto.",
     },
     "sistema-de-venta-automatizada-por-conversacion-avanzada": {
-      name: "Sistema Avanzado de Venta Conversacional Autónoma",
+      name:"Sistema de Venta Automatizada por Conversación Avanzada",
       short:
-        "Agente preparado para conducir ciclos completos de venta de forma independiente, gestionando dudas y objeciones.",
+        "Agente diseñado para ejecutar procesos completos de venta sin intervención humana, incluyendo manejo de objeciones.",
       features: [
-        "Embudo de ventas conversacional integral",
-        "Argumentación persuasiva estructurada",
-        "Gestión automatizada de objeciones",
-        "Flujo optimizado para conversión",
+        "Embudo conversacional completo",
+        "Respuestas persuasivas estructuradas",
+        "Manejo de objeciones automatizado",
+        "Flujo de cierre optimizado",
       ],
-      purpose:
-        "Transforma interacciones en ventas cerradas de manera autónoma.",
+      purpose: "Convierte conversaciones en ventas de forma autónoma.",
     },
     "ecosistema-de-agentes-inteligentes-especializados": {
-      name: "Ecosistema de Agentes Especializados por Área",
+      name: "Ecosistema de Agentes Inteligentes Especializados",
       short:
-        "Entorno con varios agentes entrenados para cubrir funciones específicas dentro de la organización.",
+        "Plataforma con múltiples agentes configurados para distintas áreas del negocio.",
       features: [
-        "De 3 a 6 agentes especializados (ventas, soporte, información y captación)",
-        "Consola de administración de agentes",
+        "3 a 6 agentes especializados (ventas, soporte, información, captación)",
+        "Panel de administración de agentes",
         "Base de conocimiento editable",
-        "Enlace con herramientas y sistemas internos",
+        "Integración con sistemas empresariales",
       ],
-      purpose:
-        "Asigna un asistente automatizado dedicado a cada área clave del negocio.",
+      purpose: "Cada área del negocio tiene su propio asistente automatizado.",
     },
     "infraestructura-autonoma-de-comunicacion-con-ia": {
-      name: "Infraestructura Autónoma de Comunicación Empresarial con IA",
+      name: "Infraestructura Autónoma de Comunicación con IA",
       short:
-        "Arquitectura integral de agentes que opera como la capa central de comunicación digital de la compañía.",
+        "Sistema completo de agentes que operan como la capa principal de comunicación digital de una empresa.",
       features: [
         "Arquitectura completa de agentes inteligentes",
-        "Integración multicanal de nivel avanzado",
-        "Mecanismo de aprendizaje basado en interacciones",
-        "Tablero de control corporativo",
-        "Documentación técnica para escalamiento",
+        "Integración multicanal avanzada",
+        "Sistema de aprendizaje por interacción",
+        "Panel de control empresarial",
+        "Documentación técnica de escalabilidad",
       ],
-      purpose:
-        "Permite que la organización opere con comunicación inteligente automatizada en todos sus canales.",
+      purpose: "La empresa opera con comunicación automatizada inteligente en todos sus canales.",
     },
   },
   legal: {
@@ -556,8 +546,15 @@ export const es: Dictionary = {
     customCard: {
       eyebrow: "Diseño a medida",
       title: "Agente a la medida",
-      body: "¿Tu operación requiere una lógica distinta? Construimos un agente adaptado a tus canales, fuentes de datos y flujo comercial.",
+      body: "Define el monto acordado o tu presupuesto para agregarlo al carrito junto con otros servicios.",
       cta: "Pedir cotización",
+      amountLabel: "Monto (MXN + IVA)",
+      amountPlaceholder: "Ej. 8500",
+      amountError: "Ingresa un monto válido (mínimo $100 MXN).",
+      conceptLabel: "Concepto (opcional)",
+      conceptPlaceholder: "Ej. Integración con CRM",
+      addCta: "Agregar al carrito",
+      quoteLink: "¿Prefieres solicitar cotización?",
     },
   },
   notFound: {

@@ -551,6 +551,13 @@ export const en: Dictionary = {
       title: "Custom agent",
       body: "Need a different workflow? We build a custom agent tailored to your channels, data sources, and sales process.",
       cta: "Request a quote",
+      amountLabel: "Amount (MXN + VAT)",
+      amountPlaceholder: "e.g., 8500",
+      amountError: "Please enter a valid amount (minimum $100 MXN).",
+      conceptLabel: "Concept (optional)",
+      conceptPlaceholder: "e.g., CRM Integration",
+      addCta: "Add to Cart",
+      quoteLink: "Would you prefer to request a quote?",
     },
   },
   notFound: {

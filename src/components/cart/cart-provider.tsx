@@ -14,9 +14,15 @@ import { localizeProduct } from "@/i18n/helpers";
 import { type Product, getProduct } from "@/lib/products";
 import { site } from "@/lib/site";
 
+export const CUSTOM_AGENT_SLUG = "agente-personalizado";
+const CUSTOM_AGENT_IMAGE = "/images/media/ai-brain.webp";
+export const MIN_CUSTOM_AMOUNT = 100;
+
 export interface CartLine {
   slug: string;
   qty: number;
+  customPrice?: number;
+  customLabel?: string;
 }
 
 export interface CartDetailedLine extends CartLine {
@@ -35,6 +41,11 @@ interface CartContextValue {
   bumpKey: number;
   setDrawerOpen: (open: boolean) => void;
   add: (slug: string, qty?: number, opts?: { openDrawer?: boolean }) => void;
+  addCustom: (
+    amount: number,
+    label?: string,
+    opts?: { openDrawer?: boolean },
+  ) => void;
   remove: (slug: string) => void;
   setQty: (slug: string, qty: number) => void;
   clear: () => void;
@@ -56,28 +67,34 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
       if (stored) {
-        const parsed = JSON.parse(stored) as CartLine[];
+        const parsed = JSON.parse(stored) as unknown;
         if (Array.isArray(parsed)) {
           setRaw(
-            parsed.filter(
-              (l) => l && typeof l.slug === "string" && getProduct(l.slug),
-            ),
+            parsed.filter((l): l is CartLine => {
+              if (!l || typeof l.slug !== "string") return false;
+              if (typeof l.qty !== "number" || l.qty <= 0) return false;
+              if (getProduct(l.slug)) return true;
+              return (
+                l.slug === CUSTOM_AGENT_SLUG &&
+                typeof l.customPrice === "number" &&
+                Number.isFinite(l.customPrice) &&
+                l.customPrice >= MIN_CUSTOM_AMOUNT
+              );
+            }),
           );
         }
       }
     } catch {
-      // ignore corrupt storage
     }
     setHydrated(true);
   }, []);
 
-  // persist
+
   useEffect(() => {
     if (!hydrated) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
     } catch {
-      // storage may be unavailable in some iframes
     }
   }, [raw, hydrated]);
 
@@ -108,6 +125,52 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [t],
   );
 
+  const addCustom = useCallback<CartContextValue["addCustom"]>(
+    (amount, label, opts) => {
+      const cleanAmount = Math.round(Number(amount) * 100) / 100;
+      if (!Number.isFinite(cleanAmount) || cleanAmount < MIN_CUSTOM_AMOUNT) {
+        return;
+      }
+
+      const cleanLabel = label?.trim() || undefined;
+      setRaw((prev) => {
+        const existing = prev.find((l) => l.slug === CUSTOM_AGENT_SLUG);
+        if (existing) {
+          return prev.map((l) =>
+            l.slug === CUSTOM_AGENT_SLUG
+              ? {
+                  ...l,
+                  qty: 1,
+                  customPrice: cleanAmount,
+                  customLabel: cleanLabel,
+                }
+              : l,
+          );
+        }
+        return [
+          ...prev,
+          {
+            slug: CUSTOM_AGENT_SLUG,
+            qty: 1,
+            customPrice: cleanAmount,
+            customLabel: cleanLabel,
+          },
+        ];
+      });
+      setBumpKey((k) => k + 1);
+      if (opts?.openDrawer !== false) {
+        setDrawerOpen(true);
+      } else {
+        toast.success(t.cart.addedToast, {
+          description: cleanLabel
+            ? `${t.shop.customCard.title} · ${cleanLabel}`
+            : t.shop.customCard.title,
+        });
+      }
+    },
+    [t],
+  );
+
   const remove = useCallback((slug: string) => {
     setRaw((prev) => prev.filter((l) => l.slug !== slug));
   }, []);
@@ -127,15 +190,33 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CartContextValue>(() => {
     const lines: CartDetailedLine[] = raw
       .map((l) => {
-        const product = getProduct(l.slug);
-        if (!product) return null;
-        return {
-          ...l,
-          product: localizeProduct(product, t),
-          lineTotal: product.price * l.qty,
-        };
+        if (
+          l.slug === CUSTOM_AGENT_SLUG &&
+          typeof l.customPrice === "number" &&
+          Number.isFinite(l.customPrice)
+        ) {
+          const product: Product = {
+            id: 0,
+            slug: CUSTOM_AGENT_SLUG,
+            name: l.customLabel
+              ? `${t.shop.customCard.title} · ${l.customLabel}`
+              : t.shop.customCard.title,
+            tier: "empresarial",
+            price: l.customPrice,
+            short: t.shop.customCard.body,
+            features: [],
+            purpose: "",
+            image: CUSTOM_AGENT_IMAGE,
+          };
+          return { ...l, product, lineTotal: product.price * l.qty };
+        }
+        const base = getProduct(l.slug);
+        if (!base) return null;
+        const product = localizeProduct(base, t);
+        return { ...l, product, lineTotal: product.price * l.qty };
       })
       .filter((l): l is CartDetailedLine => l !== null);
+
     const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
     const iva = Math.round(subtotal * site.ivaRate * 100) / 100;
     return {
@@ -149,11 +230,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       bumpKey,
       setDrawerOpen,
       add,
+      addCustom,
       remove,
       setQty,
       clear,
     };
-  }, [raw, hydrated, drawerOpen, bumpKey, add, remove, setQty, clear, t]);
+  }, [raw, hydrated, drawerOpen, bumpKey, add, addCustom, remove, setQty, clear, t]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

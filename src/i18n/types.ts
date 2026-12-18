@@ -239,6 +239,13 @@ export interface Dictionary {
       title: string;
       body: string;
       cta: string;
+      amountLabel: string;
+      amountPlaceholder: string;
+      amountError: string;
+      conceptLabel: string;
+      conceptPlaceholder: string;
+      addCta: string;
+      quoteLink: string;
     };
   };
   notFound: {

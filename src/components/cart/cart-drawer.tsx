@@ -9,15 +9,24 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { useCart } from "@/components/cart/cart-provider";
+import { CUSTOM_AGENT_SLUG, useCart } from "@/components/cart/cart-provider";
 import { DuoImage, QtyStepper } from "@/components/shop/bits";
 import { useI18n } from "@/i18n/context";
 import { formatMXN } from "@/lib/site";
 
 export function CartDrawer() {
   const { t } = useI18n();
-  const { drawerOpen, setDrawerOpen, lines, count, subtotal, iva, total, setQty, remove } =
-    useCart();
+  const {
+    drawerOpen,
+    setDrawerOpen,
+    lines,
+    count,
+    subtotal,
+    iva,
+    total,
+    setQty,
+    remove,
+  } = useCart();
 
   return (
     <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -51,55 +60,62 @@ export function CartDrawer() {
         ) : (
           <>
             <ul className="flex-1 divide-y divide-ink/10 overflow-y-auto px-6">
-              {lines.map((l) => (
-                <li key={l.slug} className="flex gap-4 py-5">
-                  <Link
-                    href={`/producto/${l.slug}`}
-                    onClick={() => setDrawerOpen(false)}
-                    className="group shrink-0"
-                  >
-                    <DuoImage
-                      src={l.product.image}
-                      alt={l.product.name}
-                      className="h-[72px] w-[92px] rounded-[2px]"
-                    />
-                  </Link>
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="eyebrow text-[9.5px] text-stone">
-                          {t.tiers[l.product.tier]?.name}
-                        </p>
-                        <Link
-                          href={`/producto/${l.slug}`}
-                          onClick={() => setDrawerOpen(false)}
-                          className="mt-1.5 block text-[15px] font-medium leading-snug hover:text-solar-deep"
-                        >
-                          {l.product.name}
-                        </Link>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => remove(l.slug)}
-                        className="-mr-1 grid h-8 w-8 shrink-0 place-content-center rounded-full text-stone transition-colors hover:bg-ink hover:text-bone"
-                        aria-label={t.cart.removeAria(l.product.name)}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between">
-                      <QtyStepper
-                        size="sm"
-                        value={l.qty}
-                        onChange={(v) => setQty(l.slug, v)}
+              {lines.map((l) => {
+                const href =
+                  l.slug === CUSTOM_AGENT_SLUG
+                    ? "/catalogo"
+                    : `/producto/${l.slug}`;
+
+                return (
+                  <li key={l.slug} className="flex gap-4 py-5">
+                    <Link
+                      href={href}
+                      onClick={() => setDrawerOpen(false)}
+                      className="group shrink-0"
+                    >
+                      <DuoImage
+                        src={l.product.image}
+                        alt={l.product.name}
+                        className="h-[72px] w-[92px] rounded-[2px]"
                       />
-                      <span className="font-mono text-[13px] tabular-nums">
-                        {formatMXN(l.lineTotal)}
-                      </span>
+                    </Link>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="eyebrow text-[9.5px] text-stone">
+                            {t.tiers[l.product.tier]?.name}
+                          </p>
+                          <Link
+                            href={href}
+                            onClick={() => setDrawerOpen(false)}
+                            className="mt-1.5 block text-[15px] font-medium leading-snug hover:text-solar-deep"
+                          >
+                            {l.product.name}
+                          </Link>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => remove(l.slug)}
+                          className="-mr-1 grid h-8 w-8 shrink-0 place-content-center rounded-full text-stone transition-colors hover:bg-ink hover:text-bone"
+                          aria-label={t.cart.removeAria(l.product.name)}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between">
+                        <QtyStepper
+                          size="sm"
+                          value={l.qty}
+                          onChange={(v) => setQty(l.slug, v)}
+                        />
+                        <span className="font-mono text-[13px] tabular-nums">
+                          {formatMXN(l.lineTotal)}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="border-t border-ink bg-bone-2/60 px-6 pb-6 pt-5">

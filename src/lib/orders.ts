@@ -51,7 +51,6 @@ export function saveOrder(order: StoredOrder) {
     all.unshift(order);
     window.localStorage.setItem(ORDERS_KEY, JSON.stringify(all.slice(0, 20)));
   } catch {
-    // ignore storage errors
   }
 }
 
@@ -90,7 +89,6 @@ export async function sendToInbox(
       message?: string;
     };
     if (String(data.success) === "false") {
-      // Typically "This form needs Activation" on the very first submission.
       console.warn("[Codelaris] FormSubmit:", data.message);
       return { ok: true, message: data.message };
     }

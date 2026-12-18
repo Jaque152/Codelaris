@@ -38,7 +38,6 @@ export default function ClientBody({
 }) {
   const pathname = usePathname();
 
-  // Remove any extension-added classes during hydration
   useEffect(() => {
     document.body.className = "antialiased";
   }, []);
@@ -78,7 +77,6 @@ export default function ClientBody({
     };
     scan();
 
-    // pick up elements rendered later (filters, client-only content)
     let raf = 0;
     const mo = new MutationObserver(() => {
       cancelAnimationFrame(raf);
