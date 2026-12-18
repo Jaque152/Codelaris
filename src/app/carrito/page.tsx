@@ -89,6 +89,7 @@ export default function CartPage() {
                           </p>
                           <Link
                             href={l.slug === CUSTOM_AGENT_SLUG ? "/catalogo" : `/producto/${l.slug}`}
+                            
                             className="mt-2 block text-[16px] font-medium leading-snug hover:text-solar-deep"
                           >
                             {l.product.name}

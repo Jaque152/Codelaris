@@ -39,3 +39,40 @@ export function MastercardBadge({ className }: { className?: string }) {
     </span>
   );
 }
+
+
+export function EtominBadge({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex h-8 items-center justify-center rounded-md bg-white px-2.5",
+        className,
+      )}
+      title="Etomin"
+    >
+      <img
+        src="/images/etomin_logo.svg"
+        alt="Etomin"
+        className="h-4 w-auto object-contain"
+      />
+    </span>
+  );
+}
+
+export function EtominSecureBadge({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex h-8 items-center justify-center rounded-md bg-white px-2",
+        className,
+      )}
+      title="Secure Payment"
+    >
+      <img
+        src="/images/etomin_secbadge.svg"
+        alt="Secure Payment"
+        className="h-5 w-auto object-contain"
+      />
+    </span>
+  );
+}

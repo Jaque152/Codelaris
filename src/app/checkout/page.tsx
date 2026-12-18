@@ -27,8 +27,8 @@ import { Field, FormSection } from "@/components/forms/field";
 import { useCart } from "@/components/cart/cart-provider";
 import { DuoImage } from "@/components/shop/bits";
 import {
-  MastercardBadge,
-  VisaBadge,
+  EtominBadge,
+  EtominSecureBadge,
 } from "@/components/brand/payment-badges";
 import { useI18n } from "@/i18n/context";
 import type { Dictionary } from "@/i18n/types";
@@ -680,9 +680,9 @@ export default function CheckoutPage() {
                   <span className="flex-1 text-[15px] font-medium">
                     {ch.fields.cardOption}
                   </span>
-                  <span className="hidden gap-1.5 sm:flex">
-                    <VisaBadge className="border border-ink/10" />
-                    <MastercardBadge className="border border-ink/10" />
+                  <span className="flex shrink-0 items-center gap-2">
+                    <EtominBadge className="border border-[#DCE7ED]" />
+                    <EtominSecureBadge className="border border-[#DCE7ED]" />
                   </span>
                 </div>
                 <div className="grid gap-5 p-5 sm:grid-cols-4">
